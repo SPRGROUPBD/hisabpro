@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "hisabpro": {
+      "users": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          "profile": {
+            ".validate": "newData.hasChildren(['name', 'email', 'updatedAt']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('email').isString() && newData.child('updatedAt').isNumber()"
+          },
+          "transactions": {
+            "$txId": {
+              ".validate": "newData.hasChildren(['id', 'type', 'amountPoisha', 'categoryId', 'walletId', 'timestamp', 'version', 'createdAt', 'updatedAt']) && newData.child('id').val() === $txId && (newData.child('type').val() === 'INCOME' || newData.child('type').val() === 'EXPENSE' || newData.child('type').val() === 'TRANSFER_OUT' || newData.child('type').val() === 'TRANSFER_IN' || newData.child('type').val() === 'REFUND') && newData.child('amountPoisha').isNumber() && newData.child('amountPoisha').val() > 0 && newData.child('amountPoisha').val() % 1 === 0 && newData.child('version').isNumber() && newData.child('version').val() >= 1 && newData.child('timestamp').isNumber()"
+            }
+          },
+          "wallets": {
+            "$walletId": {
+              ".validate": "newData.hasChildren(['id', 'name', 'type', 'openingBalancePoisha', 'version', 'updatedAt']) && newData.child('id').val() === $walletId && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('openingBalancePoisha').isNumber() && newData.child('openingBalancePoisha').val() % 1 === 0 && (newData.child('type').val() === 'CASH' || newData.child('type').val() === 'BANK' || newData.child('type').val() === 'BKASH' || newData.child('type').val() === 'NAGAD' || newData.child('type').val() === 'ROCKET' || newData.child('type').val() === 'CUSTOM')"
+            }
+          },
+          "categories": {
+            "$catId": {
+              ".validate": "newData.hasChildren(['id', 'type']) && (newData.child('type').val() === 'INCOME' || newData.child('type').val() === 'EXPENSE' || newData.child('type').val() === 'SYSTEM')"
+            }
+          },
+          "budgets": {
+            "$budgetId": {
+              ".validate": "newData.hasChildren(['id', 'limitPoisha', 'year', 'month', 'version', 'updatedAt']) && newData.child('limitPoisha').isNumber() && newData.child('limitPoisha').val() > 0 && newData.child('limitPoisha').val() % 1 === 0 && newData.child('month').val() >= 1 && newData.child('month').val() <= 12"
+            }
+          },
+          "savingsGoals": {
+            "$goalId": {
+              ".validate": "newData.hasChildren(['id', 'name', 'targetAmountPoisha', 'currentAmountPoisha', 'version', 'updatedAt']) && newData.child('targetAmountPoisha').isNumber() && newData.child('targetAmountPoisha').val() > 0 && newData.child('currentAmountPoisha').isNumber() && newData.child('currentAmountPoisha').val() >= 0"
+            }
+          },
+          "loans": {
+            "$loanId": {
+              ".validate": "newData.hasChildren(['id', 'type', 'personName', 'principalPoisha', 'repaidPoisha', 'version', 'updatedAt']) && (newData.child('type').val() === 'LENT' || newData.child('type').val() === 'BORROWED') && newData.child('principalPoisha').isNumber() && newData.child('principalPoisha').val() > 0 && newData.child('repaidPoisha').isNumber() && newData.child('repaidPoisha').val() >= 0 && newData.child('repaidPoisha').val() <= newData.child('principalPoisha').val()"
+            }
+          },
+          "recurringTransactions": {
+            "$recId": {
+              ".validate": "newData.hasChildren(['id', 'type', 'amountPoisha', 'frequency', 'nextDueDateMillis', 'isActive', 'version', 'updatedAt']) && (newData.child('type').val() === 'INCOME' || newData.child('type').val() === 'EXPENSE') && newData.child('amountPoisha').isNumber() && newData.child('amountPoisha').val() > 0 && (newData.child('frequency').val() === 'DAILY' || newData.child('frequency').val() === 'WEEKLY' || newData.child('frequency').val() === 'MONTHLY' || newData.child('frequency').val() === 'YEARLY')"
+            }
+          },
+          "settings": {
+            ".validate": "newData.hasChildren(['language', 'currency'])"
+          }
+        }
+      }
+    }
+  }
+}

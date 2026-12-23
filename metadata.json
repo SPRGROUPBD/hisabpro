@@ -1,0 +1,6 @@
+{
+  "name": "HisabPro",
+  "description": "Personal expense tracker with Bengali and English support, offline Room sync, multi-wallet transfers, budgets, savings goals, loans, recurring transactions, calendar, and financial reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
